@@ -12,6 +12,8 @@
 states/
 model/
 _apalache-out/
+.tools/
+.build/
 
 .vscode
 **/.DS_Store
