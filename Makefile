@@ -13,10 +13,11 @@ BUILD_DIR := .build
 MODELS := Concurrent ConcurrentMultiple ConcurrentMultiplePluscal
 
 .DEFAULT_GOAL := help
-.PHONY: help setup doctor syntax translate check check-all pdf pdf-all clean
+.PHONY: help list-models setup doctor syntax translate check check-all pdf pdf-all clean
 
 help:
 	@printf '%s\n' \
+	  'make list-models List available models' \
 	  'make setup      Check or download the TLA+ tools JAR' \
 	  'make doctor     Check Java and the selected JAR (no download)' \
 	  'make syntax     Parse and semantically check all modules' \
@@ -28,6 +29,9 @@ help:
 	  'make clean      Remove .build/ generated artifacts' \
 	  'Variables: TLA2TOOLS_JAR, TLA_VERSION, TLA_JAR_URL, JAVA,' \
 	  '           MODEL, CONFIG, WORKERS, DEADLOCK=on|off, TLC_FLAGS, PDFLATEX'
+
+list-models:
+	@printf '%s\n' $(MODELS)
 
 setup:
 	@if [ ! -f "$(TLA2TOOLS_JAR)" ]; then \

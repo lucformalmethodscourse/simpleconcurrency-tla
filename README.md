@@ -14,6 +14,7 @@ URL does not replace an already cached JAR: remove it first to download again.
 
 ```sh
 make help
+make list-models                   # list available MODEL values
 make setup                         # optional: download ahead of time
 make doctor                        # check Java and the selected JAR
 make syntax                        # SANY checks all modules
